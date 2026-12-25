@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一杯咖啡大調查</title>
+<meta name="claude:search" content="一頁好玩的戀愛投票：單身限定、過年前抽獎的先選性別，再選第一次和異性喝咖啡時最在意對方的三件事、猜異性最在意的三件事，以及前任分手後最讓人問號的行為，還有前任退群後仍不把對方刪出共享訂閱是什麼心態，以及帶走貓還找前男友分飼料錢的前女友是什麼心態。投完立刻看到男女對照的蝴蝶長條圖和猜中率。咖啡色系，像派對問卷或兩性心理測驗。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17100c);--ink:light-dark(#24160f,#f3e9e1);--soft:light-dark(#7a6558,#b9a597);--line:light-dark(#eadfd6,#3a2b22);--card:light-dark(#f7f1ec,#221813);--esp:#2b1a12;--foam:#f3e6d8;--m:light-dark(#16707d,#4fb3c1);--f:light-dark(#d2464f,#f07b80);--acc:#c8874a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+header{background:var(--esp);color:var(--foam)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;padding-block:36px 30px}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.08;font-weight:900;margin:0 0 12px}
+header p{margin:0;color:#d9c4b1;max-width:34em}
+.promo{display:inline-block;background:#d2464f;color:#fff;font-weight:700;border-radius:20px;padding:6px 16px;margin-bottom:16px;font-size:15px}
+header svg{width:100%;max-height:260px}
+h2{font-size:clamp(24px,3.6vw,32px);line-height:1.15;margin:0 0 6px}
+section{padding-block:34px;border-bottom:1px solid var(--line)}
+.q{margin:26px 0 8px;font-weight:700;font-size:18px}
+.hint{color:var(--soft);font-size:14px;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{min-height:44px;padding:8px 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);text-align:start}
+.chip small{display:block;font-size:13px;color:var(--soft)}
+.chip[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff}
+.chip[aria-pressed=true] small{color:#fff6ee}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+.g{display:flex;gap:12px;flex-wrap:wrap}
+.g .chip{min-width:120px;font-size:18px;text-align:center}
+.g .chip[data-v=m][aria-pressed=true]{background:var(--m);border-color:var(--m)}
+.g .chip[data-v=f][aria-pressed=true]{background:var(--f);border-color:var(--f)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.go{margin-top:28px;min-height:52px;padding:10px 30px;border:0;border-radius:26px;background:var(--esp);color:var(--foam);font-size:18px;font-weight:700}
+:root[data-theme=dark] .go{background:var(--acc);color:#1a0f09}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .go{background:var(--acc);color:#1a0f09}}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.msg{margin-top:12px;color:var(--soft);font-size:14px}
+.tag{font-size:13px;color:var(--acc);font-weight:700}
+.legend{display:flex;gap:18px;font-size:14px;margin:6px 0 16px;flex-wrap:wrap}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.row{margin-bottom:14px}
+.lab{text-align:center;font-weight:500;font-size:15px;margin-bottom:3px}
+.bars{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;font-size:13px}
+.bars>div{display:flex;align-items:center;gap:6px;height:22px}
+.bars .l{flex-direction:row-reverse}
+.bars span{display:block;height:100%;border-radius:4px;transition:width .5s}
+.bars .l span{background:var(--m)}.bars .r span{background:var(--f)}
+.row.mine .lab::after{content:" ← 你選的";color:var(--acc);font-size:13px}
+.big{display:flex;gap:28px;flex-wrap:wrap;margin:14px 0 22px}
+.big div{font-size:14px;color:var(--soft)}
+.big strong{display:block;font-size:38px;line-height:1.1;color:var(--ink)}
+.guess{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:10px}
+.guess>div{background:var(--card);border-radius:14px;padding:16px 18px}
+.guess h3{margin:0 0 8px;font-size:17px}
+.guess ol{margin:0;padding-inline-start:1.3em}
+.guess li.hit{color:var(--acc);font-weight:700}
+.guess .score{font-size:30px;font-weight:900;color:var(--acc)}
+.nose{background:var(--f);color:#fff;border-radius:14px;padding:18px 20px;margin:8px 0 18px;font-size:17px}
+.nose strong{font-size:40px;line-height:1;margin-inline-end:8px;vertical-align:-4px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;max-width:620px}
+.form label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+.form input[type=email]{font:16px "Noto Sans TC",sans-serif;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.form input:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.form .cb{grid-column:1/-1;display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;min-height:44px}
+.form .cb input{width:22px;height:22px;accent-color:#c8874a}
+.band{background:#06c755;color:#fff;border-radius:18px;padding:26px 24px}
+.band h2{color:#fff}.band p{margin:0 0 6px}
+#join-band .band .go{display:inline-flex;align-items:center;text-decoration:none;background:#fff;color:#06783a;margin-top:14px}
+#join-band{border-bottom:0}
+.linebtn{align-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border-radius:22px;background:#06c755;color:#fff;font-weight:700;text-decoration:none}
+.linebtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.empty{background:var(--card);border-radius:14px;padding:22px;color:var(--soft)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--soft)}
+footer a{color:inherit}
+@media(max-width:640px){header .wrap{grid-template-columns:1fr}header svg{max-height:170px;order:-1}}
+@media(prefers-reduced-motion:reduce){.bars span{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div>
+    <div class="promo">聖誕、過年一個人嗎？這份問卷單身限定，快來填！留 Email＋加入 LINE 群，明年過年前抽獎！</div>
+    <h1>第一杯咖啡，<br>你偷偷在扣他幾分？</h1>
+    <p>咖啡還沒喝完，心裡的計分板已經跑完一輪。選出你最在意的 3 件事，再猜異性在意什麼（對，鼻毛也在選項裡）。加碼：前任那些讓人「蛤？」的操作。投完馬上看男女對照。</p>
+  </div>
+  <svg viewBox="0 0 320 240" role="img" aria-label="兩杯拿鐵面對面，中間冒出問號">
+    <ellipse cx="160" cy="214" rx="150" ry="14" fill="#1e120c"/>
+    <g>
+      <path d="M38 110h92l-10 92a12 12 0 0 1-12 10H60a12 12 0 0 1-12-10z" fill="#16707d"/>
+      <path d="M130 128c22 0 22 40 0 40" fill="none" stroke="#16707d" stroke-width="9"/>
+      <ellipse cx="84" cy="110" rx="46" ry="11" fill="#f3e6d8"/>
+      <path d="M84 104c-6-7-16-1-9 6l9 6 9-6c7-7-3-13-9-6z" fill="#c8874a"/>
+    </g>
+    <g>
+      <path d="M190 110h92l-10 92a12 12 0 0 1-12 10h-48a12 12 0 0 1-12-10z" fill="#d2464f"/>
+      <path d="M190 128c-22 0-22 40 0 40" fill="none" stroke="#d2464f" stroke-width="9"/>
+      <ellipse cx="236" cy="110" rx="46" ry="11" fill="#f3e6d8"/>
+      <path d="M236 104c-6-7-16-1-9 6l9 6 9-6c7-7-3-13-9-6z" fill="#c8874a"/>
+    </g>
+    <path d="M84 92c-8-14 8-22 0-36M236 92c8-14-8-22 0-36" fill="none" stroke="#7a6558" stroke-width="4" stroke-linecap="round"/>
+    <text x="160" y="84" text-anchor="middle" font-size="64" font-weight="900" fill="#c8874a" font-family="Noto Sans TC,sans-serif">?</text>
+  </svg>
+</div></header>
+
+<main class="wrap">
+<section id="vote">
+  <h2>來，從實招來</h2>
+  <p class="hint">每人一票，事後想翻供可以回來改，不用寫悔過書。</p>
+
+  <div class="q">1. 先報上性別</div>
+  <div class="g" id="gender">
+    <button class="chip" data-v="m" aria-pressed="false">男生</button>
+    <button class="chip" data-v="f" aria-pressed="false">女生</button>
+  </div>
+
+  <div class="q">2. 第一次跟異性喝咖啡，哪 3 件事會讓你偷偷扣分（或加分）？</div>
+  <p class="hint"><span id="c-mine">0</span>/3　標「有調查」的是真的有人做過研究，不是我們亂掰</p>
+  <div class="chips" id="mine"></div>
+
+  <div class="q">3. 換你當讀心師：<span id="other">異性</span>最在意哪 3 件？</div>
+  <p class="hint"><span id="c-guess">0</span>/3　猜中越多，越有資格出書教人談戀愛</p>
+  <div class="chips" id="guess"></div>
+
+  <div class="q">4. 加碼題：分手後，前任哪個操作最讓你「蛤？」</div>
+  <p class="hint">只能選 1 個，選不下去代表你經歷太豐富</p>
+  <div class="chips" id="ex"></div>
+
+  <div class="q">5. 情境題：男生內心「啊是怎樣？」交往時兩人一起養了一隻貓。分手時貓跟了她，他連探視權都沒爭到。半年來，她每個月準時傳貓咪美照，像在寄成長報告。上週終於附上一句：「這個月飼料跟貓砂錢，要不要分一下？」她到底在想什麼？</div>
+  <p class="hint">可選 1～3 個。男生女生都來判，用你自己的角度選，結果會分男女給你看</p>
+  <div class="chips" id="why2"></div>
+
+  <div class="q">6. 真實案例：YouTube Premium 前任之謎。交往時，他是 YT 家庭方案的群主，邀女友入群；群裡都是朋友，每年各自匯錢給他。每次到期，他都在 LINE 群精神抖擻地喊「收錢囉！記得匯款喔！」，女友也乖乖繳了兩年年費。分手後，她撐到快到期才默默退出收錢的 LINE 群，從此沒再付錢。結果呢？幾個月過去，她的 YouTube 依然沒有廣告，Premium 好好的，他一直沒把她從家庭方案刪掉。收錢這麼積極的人，到底在想什麼？</div>
+  <p class="hint">可選 1～3 個。男生女生都來判，用你自己的角度選，結果會分男女給你看</p>
+  <div class="chips" id="why"></div>
+
+  <div class="q">7. 留下 Email，再加入 LINE 群，就有抽獎資格</div>
+  <p class="hint">Email 必填，<strong>請填對！</strong>中獎通知會寄到這裡，填錯就收不到獎品囉。只有主辦人看得到，只用來通知中獎。開獎和單身聚會消息都會在 LINE 群「第一杯咖啡研究所」公布，記得加入！</p>
+  <div class="form">
+    <label>Email（必填，請填對！）<input id="email" required type="email" maxlength="80" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
+    <a class="linebtn" href="https://line.me/R/ti/g/7RZPncTxuW" target="_blank" rel="noopener">加入 LINE 群「第一杯咖啡研究所」</a>
+  </div>
+
+  <button class="go" id="go" disabled>送出，看大家怎麼說</button>
+  <div class="msg" id="msg">連線中…</div>
+</section>
+
+<section id="results">
+  <h2 id="r-title">結果</h2>
+  <div class="big" id="totals"></div>
+  <div id="r-body"><div class="empty">還沒人投，你來開第一槍。</div></div>
+</section>
+<section id="join-band" hidden>
+  <div class="band">
+    <h2>投完了？單身的來這裡集合</h2>
+    <p>還沒加入的快進來！抽獎結果、單身聚會、咖啡局都只在群裡公布，不在群裡就看不到開獎。</p>
+    <a class="go" href="https://line.me/R/ti/g/7RZPncTxuW" target="_blank" rel="noopener">加入 LINE 群「第一杯咖啡研究所」</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  選項整理自：美麗佳人男人真心話調查（約會滑手機 32.14% 排第一扣分）、Match Singles in America（牙齒：男 58%／女 71%；用詞：男 75%／女 88%）、It's Just Lunch（女生先看笑容，男生先看身材）、日本 Omiai 約會穿搭調查、網路溫度計分手不當行為調查、法國調查（63% 會去看前任有沒有看自己限動），以及新聞與網路討論。排序由這次投票決定。<br>
+  票不記名字，同一支手機重投會覆蓋上一票。Email 只有主辦人看得到，只用來通知中獎。開獎在 LINE 群「第一杯咖啡研究所」公布。
+</div></footer>
+
+<script>
+{
+const C=[
+ ['phone','一直滑手機（我是比不上手機嗎）','有調查'],
+ ['smile','笑容','有調查'],
+ ['teeth','牙齒、口氣（湊近講話那一刻見真章）','有調查'],
+ ['words','說話用詞（「的得地」不分）','有調查'],
+ ['look','外型、穿搭','有調查'],
+ ['chat','會不會接話，還是我在自言自語',''],
+ ['brag','只聊自己、狂炫學歷財力',''],
+ ['staff','對店員的態度（兇服務生＝直接出局）',''],
+ ['time','準不準時',''],
+ ['pay','誰付咖啡錢（一杯咖啡看出金錢觀）',''],
+ ['nose','鼻毛跑出來見人',''],
+ ['clean','指甲、衣服皺不皺、體味',''],
+ ['order','點餐超挑（去冰半糖換燕麥奶加一份濃縮）',''],
+ ['fast','節奏太快（咖啡還沒涼就約出國）',''],
+ ['curious','會不會反問我的事','']
+];
+const E=[
+ ['story','天天看我的限動，卻一句話都不說（是在追劇嗎）','有調查'],
+ ['night','半夜傳「在嗎？」「最近好嗎」','聲量第一'],
+ ['gift','要我把送過的禮物還回去（連充電線都要）','有調查'],
+ ['new','一分手就曬新對象（無縫接軌到讓人起疑）',''],
+ ['keep','情侶頭貼、合照一直不刪',''],
+ ['sub','都退出收錢群了，還不在共享訂閱刪掉我','']
+];
+const W=[
+ ['forgot','真的忘了：收錢記得超清楚，刪人完全沒印象',''],
+ ['soft','念舊大方：妳繳過兩年，送妳幾個月當分手禮',''],
+ ['link','留一條線：刪了就真的斷了，他還沒準備好',''],
+ ['nobad','不想當壞人：誰先按刪除誰就輸了',''],
+ ['lazy','懶得處理：反正不缺這點錢，刪了還要找人補位，麻煩',''],
+ ['absorb','自己吸收：寧願少收一份，也捨不得按刪除','']
+];
+const W2=[
+ ['fair','公事公辦：貓是兩個人的，帳也是',''],
+ ['link','藉貓傳情：照片是藉口，聯絡才是重點',''],
+ ['regret','讓你後悔：看看你失去的，不只我，還有這張臉（貓的）',''],
+ ['money','單純缺錢：貓砂真的很貴',''],
+ ['friend','分手還是朋友：一起當貓的爸媽很正常吧','']
+];
+const name=id=>(C.find(x=>x[0]===id)||E.find(x=>x[0]===id)||W.find(x=>x[0]===id)||W2.find(x=>x[0]===id)||[,id])[1];
+const S={g:'',mine:[],guess:[],ex:[],why:[],why2:[]};
+const API='https://script.google.com/macros/s/AKfycbzLSjFouuLwSZI_r5szuG6ck_gfaUvWmJsGz9ElPyPH46d3RxG0-vKPn5rH5BftiWoGzw/exec';
+const KEYS=['mine','guess','ex','why','why2'];
+let ST=null,voted=false,busy=false;
+const $=i=>document.getElementById(i);
+const okMail=()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim());
+$('email').addEventListener('input',()=>paint());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let vid=ls.get('coffee_vid');if(!vid){vid=Date.now().toString(36)+Math.random().toString(36).slice(2,10);ls.set('coffee_vid',vid)}
+
+const chip=(it,k)=>`<button class="chip" data-k="${k}" data-v="${it[0]}" aria-pressed="false">${it[1]}${it[2]?`<small>${it[2]}</small>`:''}</button>`;
+$('mine').innerHTML=C.map(x=>chip(x,'mine')).join('');
+$('guess').innerHTML=C.map(x=>chip(x,'guess')).join('');
+$('ex').innerHTML=E.map(x=>chip(x,'ex')).join('');
+$('why').innerHTML=W.map(x=>chip(x,'why')).join('');
+$('why2').innerHTML=W2.map(x=>chip(x,'why2')).join('');
+
+const MAX={mine:3,guess:3,ex:1,why:3,why2:3};
+function paint(){
+  document.querySelectorAll('#gender .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.g));
+  for(const k of KEYS){
+    document.querySelectorAll(`#${k} .chip`).forEach(b=>{
+      const on=S[k].includes(b.dataset.v);
+      b.setAttribute('aria-pressed',on);
+      b.disabled=!on&&S[k].length>=MAX[k]&&MAX[k]>1;
+    });
+  }
+  $('c-mine').textContent=S.mine.length;$('c-guess').textContent=S.guess.length;
+  $('other').textContent=S.g==='m'?'女生':S.g==='f'?'男生':'異性';
+  const ok=S.g&&S.mine.length===3&&S.guess.length===3&&S.ex.length===1&&S.why.length>=1&&S.why2.length>=1&&okMail();
+  $('go').disabled=!ok||busy;
+  $('go').textContent=voted?'改好了，更新我的票':'送出，看大家怎麼說';
+}
+$('gender').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.g=b.dataset.v;save();paint()});
+for(const k of KEYS)$(k).addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;const v=b.dataset.v,a=S[k];
+  if(a.includes(v))a.splice(a.indexOf(v),1);
+  else if(MAX[k]===1)a.splice(0,1,v);
+  else if(a.length<MAX[k])a.push(v);
+  save();paint();
+});
+function save(){ls.set('coffee_me',{...S,email:$('email').value.trim(),voted})}
+$('email').addEventListener('change',save);
+
+const grp=g=>(ST&&ST[g])||{n:0};
+const cnt=(g,k)=>grp(g)[k]||{};
+function top3(n){return Object.entries(n).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])}
+function butterfly(items,key,mine){
+  const M=grp('m').n,F=grp('f').n,nm=cnt('m',key),nf=cnt('f',key);
+  const pm=id=>M?Math.round((nm[id]||0)/M*100):0;
+  const pf=id=>F?Math.round((nf[id]||0)/F*100):0;
+  const sorted=items.map(x=>x[0]).sort((a,b)=>(pm(b)+pf(b))-(pm(a)+pf(a)));
+  return `<div class="legend"><span><b style="background:var(--m)"></b>男生（${M} 人）</span><span><b style="background:var(--f)"></b>女生（${F} 人）</span></div>`+
+   sorted.map(id=>`<div class="row${mine.includes(id)?' mine':''}"><div class="lab">${esc(items.find(x=>x[0]===id)[1])}</div><div class="bars"><div class="l"><span style="width:${pm(id)}%"></span>${pm(id)}%</div><div class="r"><span style="width:${pf(id)}%"></span>${pf(id)}%</div></div></div>`).join('');
+}
+function guessCard(who,target){
+  const wl=who==='m'?'男生':'女生',tl=target==='m'?'男生':'女生';
+  if(!grp(who).n||!grp(target).n)return `<div><h3>${wl}猜${tl}</h3><p class="hint">男生女生都要有人投，才比得出來。</p></div>`;
+  const real=top3(cnt(target,'mine')),g=top3(cnt(who,'guess'));
+  const hits=g.filter(x=>real.includes(x)).length;
+  return `<div><h3>${wl}猜${tl}最在意</h3><div class="score">猜中 ${hits}/3</div>
+   <p class="hint">${wl}猜的前 3：</p><ol>${g.map(x=>`<li class="${real.includes(x)?'hit':''}">${esc(name(x))}</li>`).join('')}</ol>
+   <p class="hint">${tl}實際的前 3：</p><ol>${real.map(x=>`<li>${esc(name(x))}</li>`).join('')}</ol></div>`;
+}
+function myScore(){
+  if(!voted||!S.g)return '';
+  const t=S.g==='m'?'f':'m';if(!grp(t).n)return '';
+  const real=top3(cnt(t,'mine'));const h=S.guess.filter(x=>real.includes(x)).length;
+  return `<div><strong>${h}/3</strong>你的讀心分數</div>`;
+}
+function render(){
+  $('join-band').hidden=!voted;
+  const M=grp('m').n,F=grp('f').n,N=M+F;
+  $('totals').innerHTML=N?`<div><strong>${N}</strong>人投過票</div><div><strong>${M}：${F}</strong>男：女</div>${myScore()}`:'';
+  if(!N){$('r-body').innerHTML='<div class="empty">還沒人投，你來開第一槍。</div>';return}
+  const mine=voted?S.mine:[],ex=voted?S.ex:[],why=voted?S.why:[],why2=voted?S.why2:[];
+  const nose=F?Math.round((cnt('f','mine').nose||0)/F*100):null;
+  $('r-body').innerHTML=
+   (nose!==null?`<div class="nose"><strong>${nose}%</strong>的女生把「鼻毛跑出來見人」選進前 3。男生們，出門前請對鏡子抬頭三秒。</div>`:'')+
+   `<h3 class="q">第一杯咖啡扣分榜：男女大不同</h3>${butterfly(C,'mine',mine)}`+
+   `<h3 class="q">讀心大賽：誰比較懂異性？</h3><div class="guess">${guessCard('m','f')}${guessCard('f','m')}</div>`+
+   `<h3 class="q">前任「蛤？」操作排行榜</h3>${butterfly(E,'ex',ex)}`+
+   `<h3 class="q">貓砂錢前任，大家的判決</h3>${butterfly(W2,'why2',why2)}`+
+   `<h3 class="q">YT 前任之謎，大家的判決</h3>${butterfly(W,'why',why)}`;
+}
+const valid=d=>d&&(d.m||d.f);
+
+$('go').addEventListener('click',async()=>{
+  if(busy)return;
+  if(!okMail()){$('msg').textContent='Email 格式好像怪怪的，檢查一下喔。';$('email').focus();return}
+  busy=true;paint();$('msg').textContent='送出中…';
+  try{
+    const body={vid,g:S.g,email:$('email').value.trim()};KEYS.forEach(k=>body[k]=S[k].slice());
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+    const d=await r.json();if(!d.ok)throw new Error(d.error||'fail');
+    if(valid(d.stats))ST=d.stats;
+    voted=true;save();$('msg').textContent='收到！往下看看你是不是正常人。';
+    render();
+    $('results').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  }catch(e){$('msg').textContent='送出失敗了，網路不穩嗎？再按一次試試。'}
+  busy=false;paint();
+});
+
+const me=ls.get('coffee_me');
+if(me){KEYS.forEach(k=>S[k]=Array.isArray(me[k])?me[k].slice(0,MAX[k]):[]);S.g=me.g==='m'||me.g==='f'?me.g:'';if(me.email)$('email').value=me.email;voted=!!me.voted}
+if(voted)$('msg').textContent='你投過了，想翻供就改一改再按更新。';
+paint();render();
+fetch(API+'?action=stats').then(r=>r.json()).then(d=>{if(d.ok&&valid(d.stats)){ST=d.stats;render()}}).catch(()=>{if(!voted)$('msg').textContent='結果暫時載入不了，投票還是可以送出。'});
+}
+</script>
+</body>
+</html>
