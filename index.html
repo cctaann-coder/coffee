@@ -317,9 +317,9 @@ $('go').addEventListener('click',async()=>{
 
 const me=ls.get('coffee_me');
 if(me){KEYS.forEach(k=>S[k]=Array.isArray(me[k])?me[k].slice(0,MAX[k]):[]);S.g=me.g==='m'||me.g==='f'?me.g:'';if(me.email)$('email').value=me.email;voted=!!me.voted}
-if(voted)$('msg').textContent='你投過了，想翻供就改一改再按更新。';
+$('msg').textContent=voted?'你投過了，想翻供就改一改再按更新。':'';
 paint();render();
-fetch(API+'?action=stats').then(r=>r.json()).then(d=>{if(d.ok&&valid(d.stats)){ST=d.stats;render()}}).catch(()=>{if(!voted)$('msg').textContent='結果暫時載入不了，投票還是可以送出。'});
+fetch(API+'?action=stats').then(r=>r.json()).then(d=>{if(d.ok&&valid(d.stats)){ST=d.stats;if(!voted)$('msg').textContent='';render()}}).catch(()=>{if(!voted)$('msg').textContent='結果暫時載入不了，投票還是可以送出。'});
 }
 </script>
 </body>
