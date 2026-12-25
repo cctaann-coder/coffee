@@ -4,43 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第一杯咖啡大調查</title>
-<meta name="claude:search" content="一頁好玩的戀愛投票：單身限定、過年前抽獎的先選性別，再選第一次和異性喝咖啡時最在意對方的三件事、猜異性最在意的三件事，以及前任分手後最讓人問號的行為，還有前任退群後仍不把對方刪出共享訂閱是什麼心態，以及帶走貓還找前男友分飼料錢的前女友是什麼心態。投完立刻看到男女對照的蝴蝶長條圖和猜中率。咖啡色系，像派對問卷或兩性心理測驗。">
+<meta name="claude:search" content="一頁好玩的戀愛投票：單身限定、過年前抽獎的先選性別，再選第一次和異性喝咖啡時最在意對方的三件事、猜異性最在意的三件事，以及前任分手後最讓人問號的行為，還有前任退群後仍不把對方刪出共享訂閱是什麼心態，以及帶走貓還找前男友分飼料錢的前女友是什麼心態。投完立刻看到男女對照的蝴蝶長條圖和猜中率。米色、深綠與紅色的聖誕風格，配紅色愛心耳環插畫，像派對問卷或兩性心理測驗。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17100c);--ink:light-dark(#24160f,#f3e9e1);--soft:light-dark(#7a6558,#b9a597);--line:light-dark(#eadfd6,#3a2b22);--card:light-dark(#f7f1ec,#221813);--esp:#2b1a12;--foam:#f3e6d8;--m:light-dark(#16707d,#4fb3c1);--f:light-dark(#d2464f,#f07b80);--acc:#c8874a}
+:root{color-scheme:light dark;--bg:light-dark(#efe8dd,#14231b);--card:light-dark(#f8f3eb,#1c2e24);--ink:light-dark(#2b2a26,#efe8dd);--soft:light-dark(#6c6458,#b9b2a4);--line:light-dark(#dcd1bf,#33473b);--green:light-dark(#1f3d2b,#e9dfcf);--red:light-dark(#c8232f,#ef6b72);--gold:light-dark(#9c7b3c,#d4b46e);--m:light-dark(#1f3d2b,#7fb08f);--f:light-dark(#c8232f,#ef6b72);--acc:var(--red)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
-header{background:var(--esp);color:var(--foam)}
-header .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;padding-block:36px 30px}
-h1{font-size:clamp(32px,6vw,50px);line-height:1.08;font-weight:900;margin:0 0 12px}
-header p{margin:0;color:#d9c4b1;max-width:34em}
-.promo{display:inline-block;background:#d2464f;color:#fff;font-weight:700;border-radius:20px;padding:6px 16px;margin-bottom:16px;font-size:15px}
-header svg{width:100%;max-height:260px}
-h2{font-size:clamp(24px,3.6vw,32px);line-height:1.15;margin:0 0 6px}
-section{padding-block:34px;border-bottom:1px solid var(--line)}
-.q{margin:26px 0 8px;font-weight:700;font-size:18px}
+.it{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;color:var(--gold);letter-spacing:.02em}
+header{border-bottom:1px solid var(--line)}
+.topline{display:flex;justify-content:space-between;gap:12px;padding-top:22px;font-size:18px}
+header .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:center;padding-block:18px 30px}
+h1,h2,.q,.guess h3,.band h2{font-family:"Noto Serif TC",serif;color:var(--green)}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.12;font-weight:900;margin:0 0 16px}
+h1 u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:10px}
+header p{margin:0;color:var(--soft);max-width:34em}
+.promo{display:inline-block;background:var(--red);color:#fff8ee;font-weight:700;border-radius:20px;padding:6px 16px;margin-bottom:18px;font-size:15px}
+header svg.art{width:100%;max-height:300px}
+h2{font-size:clamp(26px,3.6vw,34px);line-height:1.2;margin:0 0 6px;font-weight:900}
+section{padding-block:36px;border-bottom:1px solid var(--line)}
+.q{margin:30px 0 8px;font-weight:700;font-size:19px;line-height:1.5}
+.q::before{content:"";display:inline-block;width:15px;height:19px;margin-inline-end:8px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 25 100 100'%3E%3Cpath d='M50 118C22 96 8 80 8 58C8 42 20 32 33 32C42 32 48 38 50 44C52 38 58 32 67 32C80 32 92 42 92 58C92 80 78 96 50 118Z' fill='%23c8232f' stroke='%23c9a961' stroke-width='6'/%3E%3C/svg%3E") no-repeat center/contain}
 .hint{color:var(--soft);font-size:14px;margin:0 0 12px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 button{font:inherit;color:inherit;cursor:pointer}
-.chip{min-height:44px;padding:8px 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);text-align:start}
-.chip small{display:block;font-size:13px;color:var(--soft)}
-.chip[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff}
-.chip[aria-pressed=true] small{color:#fff6ee}
+.chip{min-height:44px;padding:8px 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);text-align:start}
+.chip small{display:block;font-size:13px;color:var(--gold)}
+.chip[aria-pressed=true]{border-color:var(--green);background:var(--green);color:var(--bg)}
+.chip[aria-pressed=true] small{color:#e8d6a8}
 .chip:disabled{opacity:.4;cursor:not-allowed}
 .g{display:flex;gap:12px;flex-wrap:wrap}
 .g .chip{min-width:120px;font-size:18px;text-align:center}
-.g .chip[data-v=m][aria-pressed=true]{background:var(--m);border-color:var(--m)}
-.g .chip[data-v=f][aria-pressed=true]{background:var(--f);border-color:var(--f)}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.go{margin-top:28px;min-height:52px;padding:10px 30px;border:0;border-radius:26px;background:var(--esp);color:var(--foam);font-size:18px;font-weight:700}
-:root[data-theme=dark] .go{background:var(--acc);color:#1a0f09}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .go{background:var(--acc);color:#1a0f09}}
+.g .chip[data-v=m][aria-pressed=true]{background:var(--m);border-color:var(--m);color:#fff8ee}
+.g .chip[data-v=f][aria-pressed=true]{background:var(--f);border-color:var(--f);color:#fff8ee}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.go{margin-top:30px;min-height:52px;padding:10px 32px;border:0;border-radius:26px;background:var(--red);color:#fff8ee;font-size:18px;font-weight:700;font-family:"Noto Serif TC",serif}
 .go:disabled{opacity:.45;cursor:not-allowed}
 .msg{margin-top:12px;color:var(--soft);font-size:14px}
-.tag{font-size:13px;color:var(--acc);font-weight:700}
 .legend{display:flex;gap:18px;font-size:14px;margin:6px 0 16px;flex-wrap:wrap}
 .legend b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
 .row{margin-bottom:14px}
@@ -50,61 +52,74 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .bars .l{flex-direction:row-reverse}
 .bars span{display:block;height:100%;border-radius:4px;transition:width .5s}
 .bars .l span{background:var(--m)}.bars .r span{background:var(--f)}
-.row.mine .lab::after{content:" ← 你選的";color:var(--acc);font-size:13px}
+.row.mine .lab::after{content:" ← 你選的";color:var(--red);font-size:13px}
 .big{display:flex;gap:28px;flex-wrap:wrap;margin:14px 0 22px}
 .big div{font-size:14px;color:var(--soft)}
-.big strong{display:block;font-size:38px;line-height:1.1;color:var(--ink)}
+.big strong{display:block;font-size:40px;line-height:1.1;color:var(--green);font-family:"Noto Serif TC",serif}
 .guess{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:10px}
-.guess>div{background:var(--card);border-radius:14px;padding:16px 18px}
+.guess>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .guess h3{margin:0 0 8px;font-size:17px}
 .guess ol{margin:0;padding-inline-start:1.3em}
-.guess li.hit{color:var(--acc);font-weight:700}
-.guess .score{font-size:30px;font-weight:900;color:var(--acc)}
-.nose{background:var(--f);color:#fff;border-radius:14px;padding:18px 20px;margin:8px 0 18px;font-size:17px}
-.nose strong{font-size:40px;line-height:1;margin-inline-end:8px;vertical-align:-4px}
+.guess li.hit{color:var(--red);font-weight:700}
+.guess .score{font-size:30px;font-weight:900;color:var(--red);font-family:"Noto Serif TC",serif}
+.nose{background:#1f3d2b;color:#efe8dd;border-radius:14px;padding:18px 20px;margin:8px 0 18px;font-size:17px}
+.nose strong{font-size:42px;line-height:1;margin-inline-end:8px;vertical-align:-4px;color:#e9c97f;font-family:"Noto Serif TC",serif}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;max-width:620px}
 .form label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
-.form input[type=email]{font:16px "Noto Sans TC",sans-serif;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-.form input:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
-.form .cb{grid-column:1/-1;display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;min-height:44px}
-.form .cb input{width:22px;height:22px;accent-color:#c8874a}
-.band{background:#06c755;color:#fff;border-radius:18px;padding:26px 24px}
-.band h2{color:#fff}.band p{margin:0 0 6px}
-#join-band .band .go{display:inline-flex;align-items:center;text-decoration:none;background:#fff;color:#06783a;margin-top:14px}
+.form input[type=email]{font:16px "Noto Sans TC",sans-serif;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.band{background:#1f3d2b;color:#efe8dd;border-radius:18px;padding:28px 24px;display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:16px;align-items:center}
+.band h2{color:#efe8dd}.band p{margin:0 0 6px;color:#d9d0c0}
+.band svg{width:90px;height:117px}
+#join-band .band .go{display:inline-flex;align-items:center;text-decoration:none;background:#06c755;color:#fff;margin-top:14px;font-family:"Noto Sans TC",sans-serif}
 #join-band{border-bottom:0}
 .linebtn{align-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border-radius:22px;background:#06c755;color:#fff;font-weight:700;text-decoration:none}
-.linebtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.empty{background:var(--card);border-radius:14px;padding:22px;color:var(--soft)}
-footer{padding:26px 0 40px;font-size:13px;color:var(--soft)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--soft)}
+footer{padding:26px 0 44px;font-size:13px;color:var(--soft)}
+footer .it{display:block;text-align:center;font-size:22px;margin-bottom:14px}
 footer a{color:inherit}
-@media(max-width:640px){header .wrap{grid-template-columns:1fr}header svg{max-height:170px;order:-1}}
+@media(max-width:640px){header .hero{grid-template-columns:1fr}header svg.art{max-height:210px;order:-1}.band{grid-template-columns:1fr}.band svg{display:none}}
 @media(prefers-reduced-motion:reduce){.bars span{transition:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="hx" viewBox="0 0 100 130">
+  <path d="M50 34V22a9 9 0 1 1 9-9" fill="none" stroke="#c9a961" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="50" cy="31" r="3.2" fill="#c9a961"/>
+  <path d="M50 118C22 96 8 80 8 58C8 42 20 32 33 32C42 32 48 38 50 44C52 38 58 32 67 32C80 32 92 42 92 58C92 80 78 96 50 118Z" fill="#c8232f" stroke="#c9a961" stroke-width="4"/>
+  <path d="M50 108C27 90 16 77 16 59C16 47 24 40 33 40C41 40 47 46 50 53C53 46 59 40 67 40C76 40 84 47 84 59C84 77 73 90 50 108Z" fill="none" stroke="#f1dfb8" stroke-width="1.3" stroke-dasharray="2 3"/>
+  <g fill="none" stroke="#e2c88c" stroke-width="2.4" stroke-linecap="round">
+    <path d="M26 58a5 5 0 1 1 5 5"/><path d="M74 58a5 5 0 1 0-5 5"/><path d="M33 80a5 5 0 1 1 5-5"/><path d="M67 80a5 5 0 1 0-5-5"/>
+  </g>
+  <rect x="42.5" y="58" width="15" height="15" fill="#c9a961"/><rect x="46" y="61.5" width="8" height="8" fill="#3b3a36"/>
+</symbol>
+<symbol id="spk" viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10C13 11 11 13 10 20C9 13 7 11 0 10C7 9 9 7 10 0Z" fill="#c9a961"/></symbol>
+</defs></svg>
 <header><div class="wrap">
+  <div class="topline"><span class="it">A Christmas Survey for Singles</span><span class="it">Christmas 2026</span></div>
+  <div class="hero">
   <div>
     <div class="promo">聖誕、過年一個人嗎？這份問卷單身限定，快來填！留 Email＋加入 LINE 群，明年過年前抽獎！</div>
-    <h1>第一杯咖啡，<br>你偷偷在扣他幾分？</h1>
+    <h1>第一杯咖啡，<br>你偷偷在<u>扣他幾分</u>？</h1>
     <p>咖啡還沒喝完，心裡的計分板已經跑完一輪。選出你最在意的 3 件事，再猜異性在意什麼（對，鼻毛也在選項裡）。加碼：前任那些讓人「蛤？」的操作。投完馬上看男女對照。</p>
   </div>
-  <svg viewBox="0 0 320 240" role="img" aria-label="兩杯拿鐵面對面，中間冒出問號">
-    <ellipse cx="160" cy="214" rx="150" ry="14" fill="#1e120c"/>
-    <g>
-      <path d="M38 110h92l-10 92a12 12 0 0 1-12 10H60a12 12 0 0 1-12-10z" fill="#16707d"/>
-      <path d="M130 128c22 0 22 40 0 40" fill="none" stroke="#16707d" stroke-width="9"/>
-      <ellipse cx="84" cy="110" rx="46" ry="11" fill="#f3e6d8"/>
-      <path d="M84 104c-6-7-16-1-9 6l9 6 9-6c7-7-3-13-9-6z" fill="#c8874a"/>
+  <svg class="art" viewBox="0 0 360 300" role="img" aria-label="一對紅色愛心耳環用緞帶綁在一起，左邊是男生，右邊是女生">
+    <path d="M115 92C140 50 160 44 180 52M245 92C220 50 200 44 180 52" fill="none" stroke="#c8232f" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M180 52C160 30 140 32 142 46C144 58 166 56 180 52ZM180 52C200 30 220 32 218 46C216 58 194 56 180 52Z" fill="#a51d28" stroke="#3b1a1a" stroke-width="1.5"/>
+    <path d="M180 52L166 86M180 52L194 86" stroke="#c8232f" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="180" cy="52" r="6" fill="#c8232f" stroke="#3b1a1a" stroke-width="1.5"/>
+    <use href="#hx" x="62" y="80" width="106" height="138"/>
+    <use href="#hx" x="192" y="80" width="106" height="138"/>
+    <use href="#spk" x="30" y="120" width="14" height="14"/><use href="#spk" x="318" y="96" width="16" height="16"/><use href="#spk" x="300" y="210" width="10" height="10"/>
+    <g font-family="Noto Serif TC,serif" font-weight="700" font-size="20" text-anchor="middle">
+      <text x="115" y="250" fill="#1f3d2b">男生</text><text x="245" y="250" fill="#c8232f">女生</text>
     </g>
-    <g>
-      <path d="M190 110h92l-10 92a12 12 0 0 1-12 10h-48a12 12 0 0 1-12-10z" fill="#d2464f"/>
-      <path d="M190 128c-22 0-22 40 0 40" fill="none" stroke="#d2464f" stroke-width="9"/>
-      <ellipse cx="236" cy="110" rx="46" ry="11" fill="#f3e6d8"/>
-      <path d="M236 104c-6-7-16-1-9 6l9 6 9-6c7-7-3-13-9-6z" fill="#c8874a"/>
+    <g font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="16" fill="#9c7b3c" text-anchor="middle">
+      <text x="115" y="272">him</text><text x="245" y="272">her</text>
     </g>
-    <path d="M84 92c-8-14 8-22 0-36M236 92c8-14-8-22 0-36" fill="none" stroke="#7a6558" stroke-width="4" stroke-linecap="round"/>
-    <text x="160" y="84" text-anchor="middle" font-size="64" font-weight="900" fill="#c8874a" font-family="Noto Sans TC,sans-serif">?</text>
+    <text x="180" y="296" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="17" fill="#c8232f">雙向猜心</text>
   </svg>
+  </div>
 </div></header>
 
 <main class="wrap">
@@ -155,15 +170,18 @@ footer a{color:inherit}
   <div id="r-body"><div class="empty">還沒人投，你來開第一槍。</div></div>
 </section>
 <section id="join-band" hidden>
-  <div class="band">
+  <div class="band"><div>
     <h2>投完了？單身的來這裡集合</h2>
     <p>還沒加入的快進來！抽獎結果、單身聚會、咖啡局都只在群裡公布，不在群裡就看不到開獎。</p>
     <a class="go" href="https://line.me/R/ti/g/7RZPncTxuW" target="_blank" rel="noopener">加入 LINE 群「第一杯咖啡研究所」</a>
+    </div>
+    <svg viewBox="0 0 100 130" aria-hidden="true"><use href="#hx"/></svg>
   </div>
 </section>
 </main>
 
 <footer><div class="wrap">
+  <span class="it">Merry Christmas · 2026</span>
   選項整理自：美麗佳人男人真心話調查（約會滑手機 32.14% 排第一扣分）、Match Singles in America（牙齒：男 58%／女 71%；用詞：男 75%／女 88%）、It's Just Lunch（女生先看笑容，男生先看身材）、日本 Omiai 約會穿搭調查、網路溫度計分手不當行為調查、法國調查（63% 會去看前任有沒有看自己限動），以及新聞與網路討論。排序由這次投票決定。<br>
   票不記名字，同一支手機重投會覆蓋上一票。Email 只有主辦人看得到，只用來通知中獎。開獎在 LINE 群「第一杯咖啡研究所」公布。
 </div></footer>
